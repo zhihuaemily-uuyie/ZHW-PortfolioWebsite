@@ -69,38 +69,29 @@
             </div>
         </div>
     </div>
-    <div class="hero-gif2">
-        <img src="gif/he-ani2.gif" alt="">
-    </div>
     
     <section id="aboutme-section" class="aboutme-container hero2">
-        <!-- <img class="hero-gif2" src="gif/he-ani2.gif" alt=""> -->
         <div class="hero-content2">
-        <img class="me" src="images/me2.png" alt="" width="500px">
+        <img src="images/me2.png" alt="">
         <p class="me">Hi! I am Zhihua Wu. I am a current communication design student that seeking for all kind of design job opportunity. I have both basic PhotoShop skills and Adobe Illustrator skills. I am good at both drawing and painting. I also have some experience in hand draw animation.</p>
+        
+        
+        <img class="hero-gif2" src="gif/he-ani2.gif" alt="">
         </div>
     </section>
-    <!-- <img src="images/monkey-tail.png" alt="" width="400px"> -->
-    <!-- <section id="more-section" class="more">
-        <h2 class="hobby">Hobby:</h2>
-        <div class="photo">
-            <a href="works-c.html#photo-section"><img src="images/other.png" alt="" width="300px"></a>
-            <img src="images/20251001_152843(1).jpg" alt="" width="300px">
-        </div>
-        <img src="images/monkey-body.png" alt="" width="400px">
-    </section> -->
+    
     <footer class="footercontent">
         <div class="footerimg">
             <img class="footerimg" src="images/footer-image.png" alt="" >
         </div>
         <div class="footerright">
         <div class="footerc">
-            <p class="footer-content">zhihuaemily@gmail.com</p>
-            <p class="footer-content">(917)8374303</p>
+            <p class="footer-content info">zhihuaemily@gmail.com</p>
+            <p class="footer-content info2">(917)8374303</p>
         </div>
         <ul class="container-social">
             <a class="social" href="https://www.instagram.com/uuwantseggtarts?utm_source=ig_web_button_share_sheet&psln=ZDNlZDc0MzIxNw==">
-                <img src="images/instagram.png" alt="a redesign logo of the instagram logo">
+                <img class="fir" src="images/instagram.png" alt="a redesign logo of the instagram logo">
             </a>
             <a class="social" href="https://www.linkedin.com/in/zhihua-wu-7a80373a6 ">
                 <img src="images/linkd.png" alt="a redesign logo of the linkedin logo">
@@ -111,5 +102,22 @@
         </ul>
         </div>
     </footer>
+
+        <!-- the java script below is the solution (from AI) for the forever looping animation for the image button -->
+    <script>        
+        document.querySelectorAll('.gifbtn').forEach(btn => {
+        // Finds the animated gif inside each button (animated-img1, animated-img2, etc.)
+        const gif = btn.querySelector('img[class^="animated-img"]');
+        if (!gif) return;
+
+        const gifSrc = gif.getAttribute('src');
+
+        btn.addEventListener('mouseenter', () => {
+        gif.setAttribute('src', '');      // Clears the finished GIF state
+        gif.setAttribute('src', gifSrc);  // Reloads it fresh from frame 1
+        });
+        });
+    </script>
+
 </body>
 </html>
