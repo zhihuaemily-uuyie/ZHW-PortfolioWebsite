@@ -1,3 +1,7 @@
+* {
+    margin: 0;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -114,23 +118,11 @@ nav {
     /* padding: 100px; */
 }
 
-/* h1 {
-    font-size: 500px;
-    margin: auto;
-    padding-bottom: 20px;
-    padding-top: 0;
-} */
-
 h1, h2 {
     font-family: "Chango", sans-serif;
     font-weight: 400;
     font-style: normal;
     color: #423A39;
-}
-
-.name {
-    flex: 0,1,0;
-    font-size: 80vh;
 }
 
 .hero {
@@ -145,14 +137,15 @@ h1, h2 {
 }
 
 .hero-gif {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 80%;
-  height: 100%;
-  object-fit: cover; /* Prevents the GIF from stretching */
-  /* z-index: 1; */
-  pointer-events: none;
+    position: absolute;
+    /* top: 0;
+    left: 0; */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents the GIF from stretching */
+    z-index: 1;
+    pointer-events: none;
+    max-width: fit-content;
 }
 
 p {
@@ -163,21 +156,9 @@ p {
 }
 
 .name {
-    font-size: 500px;
+    font-size: 300px;
+    font-size: 18vw;
 }
-
-/* Optional: Smooth scrolling if jumping on the same page */
-html {
-  scroll-behavior: smooth;
-}
-
-/* .btnrow { */
-  /* display: flex; */
-  /* flex-wrap: wrap;          Allows buttons to wrap to the next line on smaller screens */
-  /* gap: 20px;                Adds equal space between each button */
-  /* justify-content: center;  Optional: centers the buttons horizontally */
-  /* align-items: center; */
-/* } */
 
 .gifbtn1, .gifbtn2, .gifbtn3, .gifbtn4 .gifbtn {
   position: relative;
@@ -186,6 +167,7 @@ html {
   justify-content: center;
   text-decoration: none; /* Removes default link underline */
   cursor: pointer;
+  padding-top: 40px;
 }
 
 .gifbtn img {
@@ -259,58 +241,49 @@ html {
     cursor: pointer;
 }
 
-
-/* .hero {
-  position: relative;
-  width: 100%;
-  height: 80vh; 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-} */
-
-/* .hero-gif {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 80%;
-  height: 100%;
-  object-fit: cover; 
-  z-index: 1;
-} */
-
-.aboutme-container {
+.hero-content2 {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 30px;
     padding-bottom: 40px;
     padding: 100px;
-    /* flex-wrap: wrap; */
+    /* position: relative; */
+    flex-wrap: wrap;
+}
+
+.hero-content2 img {
+    width: 500px;           
+    height: auto;
+    flex-shrink: 0;
+    z-index: 5;
+    overflow-x: clip;          /* Prevents the GIF from causing sideways scrolling on small screens */
 }
 
 .me {
-    /* flex-grow: 1;
-    flex-basis: 1; */
+    flex: 1;
     font-family: "McLaren", sans-serif;
     font-weight: 400;
     font-style: normal;
-    max-width: auto;
+    /* max-width: auto; */
     font-size: 1.5rem;
+    text-align: left;        /* Keeps your bio aligned neatly next to the photo */
+    margin: 0;
+    z-index: 1;
 }
 
-.hobby {
-    margin-left: 100px;
+.hero-content2 img.hero-gif2 {
+    position: absolute;
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+    /* max-width: fit-content; */
 }
-
-/* .photo {
-    display: flex;
-    justify-content: center;
-    gap: 200px;
-    padding-bottom: 40px;
-} */
 
 footer {
     background-color: #FF7C8E;
@@ -322,6 +295,7 @@ footer {
 .footercontent {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 /* .footerc {
@@ -344,23 +318,60 @@ footer {
     width: 350px;
     padding-top: 20px;
 }
+.info {
+    padding-top: 40px;
+}
 
-/* .foorterimg img {
-    width: 100px;
-} */
-
-/* .container-social {
-    display: flex;
-    justify-content: center; */
-    /* padding-top: 10px;
-} */
-
-/* .social {
-    margin-top: 10px;
-} */
+.info2 {
+    padding-bottom: 20px;
+}
 
 .social img {
     width: 40px;
-    padding-left: 20px;
-    padding-right: 20px;
+    /* padding-left: 0%; */
+    padding-right: 40px;
+    text-decoration: none;
+}
+
+.fir {
+    padding-left: 0%;
+}
+
+@media (max-width: 768px) {
+
+    .hero-gif {
+        width: 80%;
+        height: auto;
+    }
+
+    .hero-content2 {
+        padding: 40px 20px;      /* Shrinks 100px padding to 20px on the sides */
+    }
+
+    .hero-content2 img {
+        width: 100%;             /* Lets your portrait shrink to fit the phone screen */
+        max-width: 350px;
+    }
+
+    .hero-content2 img.hero-gif2 {
+        width: 95%;              /* Prevents the 700px GIF from overflowing */
+        left: 50%;               /* Re-centers it on mobile */
+    }
+
+    .me {
+        min-width: 0;
+        font-size: 1.1rem;   /* Down from 1.5rem on desktop—adjust to 1rem if you want it even smaller */
+        line-height: 1.6;    /* Gives the smaller lines comfortable breathing room */
+    }
+
+      .footerimg {
+        width: 100%;             /* Keeps the 350px footer image from overflowing tiny phones */
+        max-width: 300px;
+    }
+
+    .container-nav {
+        gap: 15px;               /* Tightens nav spacing so links don't spill off-screen */
+        flex-wrap: wrap;
+    }
+
 }
